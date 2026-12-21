@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="AALDIOS - All-in-One Media Toolkit">
+  <title>AALDIOS - Media Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <a class="brand" href="#">
+      <span class="brand-icon">▶</span>
+      <span>AALDIOS<small>All-in-One Media Toolkit</small></span>
+    </a>
+
+    <nav class="side-nav">
+      <a class="nav-link active" href="#home">⌂ <span>Beranda</span></a>
+      <a class="nav-link" href="#activity">◷ <span>Riwayat File</span></a>
+      <a class="nav-link" href="#tools">☆ <span>Favorit</span></a>
+      <a class="nav-link" href="#settings">⚙ <span>Pengaturan</span></a>
+      <a class="nav-link" href="#about">ⓘ <span>Tentang</span></a>
+    </nav>
+
+    <div class="pro-card">
+      <div class="crown">♛</div>
+      <strong>Upgrade ke Pro</strong>
+      <p>Nikmati pengalaman media toolkit lebih lengkap.</p>
+      <button class="orange-button" id="proButton">Upgrade Sekarang →</button>
+    </div>
+
+    <div class="auth-buttons">
+      <button id="registerButton">♙ Daftar</button>
+      <button id="loginButton">⇥ Login</button>
+    </div>
+  </aside>
+
+  <main class="main" id="home">
+
+    <header class="topbar">
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search"
+          placeholder="Cari fitur, misalnya YouTube to MP3...">
+      </div>
+      <button class="icon-button" id="themeButton" title="Ganti tema">☼</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">ALL-IN-ONE MEDIA TOOLKIT</span>
+        <h1>Selamat Datang di <span>AALDIOS</span> 👋</h1>
+        <p>Konversi, edit, dan kelola video serta audio dengan mudah.</p>
+        <div class="hero-actions">
+          <button class="orange-button" id="startButton">Mulai Sekarang →</button>
+          <button class="outline-button" id="allToolsButton">▦ Lihat Semua Fitur</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span>🎬</span>
+        <span>🎧</span>
+        <span>▶</span>
+        <span>♫</span>
+      </div>
+    </section>
+
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="Semua">▦ Semua</button>
+      <button class="filter" data-category="YouTube">▶ YouTube</button>
+      <button class="filter" data-category="TikTok">♪ TikTok</button>
+      <button class="filter" data-category="Instagram">◎ Instagram</button>
+      <button class="filter" data-category="Facebook">f Facebook</button>
+      <button class="filter" data-category="Video">▣ Video</button>
+      <button class="filter" data-category="Audio">♫ Audio</button>
+      <button class="filter" data-category="Editor">✂ Editor</button>
+      <button class="filter" data-category="Teks">T Teks & Suara</button>
+    </div>
+
+    <section class="tools-section" id="tools">
+      <div class="section-heading">
+        <div>
+          <span class="section-line"></span>
+          <h2>Semua Tools</h2>
+        </div>
+        <span id="toolCount">0 fitur</span>
+      </div>
+
+      <div class="tool-grid" id="toolGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        Fitur tidak ditemukan.
+      </div>
+    </section>
+
+    <section class="activity-section" id="activity">
+      <div class="section-heading">
+        <h2>⚡ Aktivitas Terbaru</h2>
+        <button class="text-button" id="clearHistory">Hapus riwayat</button>
+      </div>
+      <div id="activityList" class="activity-list">
+        <p class="muted">Belum ada aktivitas.</p>
+      </div>
+    </section>
+
+    <footer id="about">
+      © 2026 AALDIOS · All-in-One Media Toolkit
+    </footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="modal-icon" id="modalIcon">✦</div>
+    <h2 id="modalTitle">AALDIOS</h2>
+    <p id="modalDescription"></p>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
