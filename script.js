@@ -1,3 +1,4 @@
+
 const tools = [
   {name:"YouTube to MP3",cat:"YouTube",desc:"Ekstrak audio dari video",icon:"▶"},
   {name:"YouTube Video Converter",cat:"YouTube",desc:"Konversi video",icon:"▶"},
@@ -271,9 +272,9 @@ function renderToolForm(tool) {
             <button type="button" id="pasteURL">Tempel</button>
           </div>
           <p class="form-note">
-            URL halaman YouTube/TikTok/Instagram tidak otomatis
-            menjadi file media. Gunakan file yang kamu miliki
-            atau URL file media langsung yang mengizinkan akses.
+            URL halaman media akan dikirim ke COBALT.
+            Gunakan hanya konten yang kamu miliki atau
+            memiliki izin untuk mengunduhnya.
           </p>
           <div class="form-divider">ATAU UPLOAD FILE</div>
         ` : ""}
@@ -309,8 +310,6 @@ function renderToolForm(tool) {
   modalContent.innerHTML = html;
   setupToolEvents(tool, urlCategory, info, textTool);
 }
-ccessfully.");
-
 /* LOAD FFMPEG */
 
 async function loadFFmpeg() {
@@ -482,53 +481,169 @@ async function convertFile(file, format) {
   }
 }
 
+/* COBALT BACKEND */
+
+const COBALT_API = "https://cobalt-tools-production-f8f07d44.up.railway.app/";
+
+function cobaltErrorMessage(payload, status) {
+  const code = payload?.error?.code || payload?.text || "";
+
+  const known = {
+    "api.rate限": "Server sedang membatasi permintaan. Coba lagi nanti.",
+    "fetch.fail": "Server gagal mengambil media dari sumber.",
+    "youtube.video.unavailable": "Video tidak tersedia atau tidak dapat diproses.",
+    "youtube.video.age": "Video memiliki batasan akses.",
+    "youtube.login": "Video membutuhkan akses akun.",
+    "service.not.available": "Layanan sumber sedang tidak tersedia."
+  };
+
+  if (known[code]) return known[code];
+  if (status === 429) return "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.";
+  if (status === 401 || status === 403) return "Backend menolak permintaan. Periksa izin atau autentikasi server.";
+  if (status >= 500) return "Backend sedang mengalami gangguan. Coba lagi nanti.";
+
+  return code ? `COBALT: ${code}` : "Permintaan ke COBALT gagal.";
+}
+
+function showCobaltLinks(items) {
+  const result = $("processResult");
+  if (!result) return;
+
+  result.className = "process-result success";
+  result.replaceChildren();
+
+  const heading = document.createElement("p");
+  heading.textContent = "Hasil tersedia. Pilih file yang ingin dibuka:";
+  result.appendChild(heading);
+
+  items.forEach((item, index) => {
+    if (!item || typeof item.url !== "string") return;
+
+    let parsed;
+
+    try {
+      parsed = new URL(item.url);
+
+      if (!["https:", "http:"].includes(parsed.protocol)) return;
+    } catch {
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.href = parsed.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.label || `Buka hasil ${index + 1} →`;
+    link.style.display = "block";
+    link.style.marginTop = "12px";
+    link.style.color = "#ff8b24";
+    link.style.fontWeight = "bold";
+
+    result.appendChild(link);
+  });
+
+  if (result.querySelectorAll("a").length === 0) {
+    showResult("Server tidak mengembalikan tautan hasil yang valid.", "error");
+  }
+}
+
+async function requestCobalt(url, format) {
+  const audioOnly = ["mp3", "wav"].includes(format);
+
+  const payload = {
+    url,
+    videoQuality: "720",
+    audioFormat: format === "wav" ? "wav" : "mp3",
+    audioBitrate: "128",
+    downloadMode: audioOnly ? "audio" : "auto",
+    filenameStyle: "pretty"
+  };
+
+  const response = await fetch(COBALT_API, {
+    method: "POST",
+    headers: {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(`Respons backend bukan JSON (HTTP ${response.status}).`);
+  }
+
+  if (!response.ok || data.status === "error") {
+    throw new Error(cobaltErrorMessage(data, response.status));
+  }
+
+  if (data.status === "tunnel" || data.status === "redirect") {
+    if (!data.url) {
+      throw new Error("Backend tidak mengirim URL hasil.");
+    }
+
+    showCobaltLinks([{
+      url: data.url,
+      label: `Buka / unduh ${data.filename || "hasil media"} →`
+    }]);
+
+    return data;
+  }
+
+  if (data.status === "picker" && Array.isArray(data.picker)) {
+    const choices = data.picker.map((item, index) => ({
+      url: item.url,
+      label: `Pilihan ${index + 1} (${item.type || "media"}) →`
+    }));
+
+    showCobaltLinks(choices);
+    return data;
+  }
+
+  if (data.status === "local-processing") {
+    throw new Error(
+      "Server mengembalikan local-processing. Backend perlu mengaktifkan mode tunnel atau frontend perlu dukungan pemrosesan lokal COBALT."
+    );
+  }
+
+  throw new Error(`Status respons COBALT tidak dikenal: ${data.status || "kosong"}`);
+}
+
 /* PROCESS FILE */
 
 async function sendForProcessing(data) {
   const button = $("processMedia");
+  if (!button) return;
+
+  const originalText = button.textContent;
 
   try {
     button.disabled = true;
-    button.textContent = "Menyiapkan mesin...";
 
-    let file = data.file;
+    // URL halaman media dikirim ke COBALT.
+    // Jangan fetch URL halaman sebagai file biasa.
+    if (!data.file && data.url) {
+      showResult("Menghubungkan ke COBALT Railway...", "loading");
+      button.textContent = "Menghubungkan ke COBALT...";
 
-    // Support direct media URLs when CORS permits.
-    if (!file && data.url) {
-      const response = await fetch(data.url);
+      await requestCobalt(data.url, data.format);
 
-      if (!response.ok) {
-        throw new Error("URL file tidak dapat diakses.");
-      }
-
-      const blob = await response.blob();
-
-      if (!blob.type.startsWith("video/") &&
-          !blob.type.startsWith("audio/")) {
-        throw new Error(
-          "URL harus mengarah langsung ke file audio atau video."
-        );
-      }
-
-      const ext = data.format;
-      file = new File(
-        [blob],
-        `aal dios-source.${ext}`.replace(" ", ""),
-        { type: blob.type }
-      );
+      saveHistory(data.tool, "Permintaan URL dikirim ke COBALT");
+      return;
     }
 
+    const file = data.file;
+
     if (!file) {
-      throw new Error("Pilih file terlebih dahulu.");
+      throw new Error("Pilih file atau masukkan URL.");
     }
 
     if (file.size > 100 * 1024 * 1024) {
-      throw new Error(
-        "File maksimal 100 MB untuk tahap awal."
-      );
+      throw new Error("File maksimal 100 MB untuk tahap awal.");
     }
-
-    button.textContent = "Memproses...";
 
     if (data.tool === "File Information") {
       showResult(
@@ -540,10 +655,8 @@ async function sendForProcessing(data) {
       return;
     }
 
-    showResult(
-      "Memuat FFmpeg. Tunggu beberapa saat...",
-      "loading"
-    );
+    button.textContent = "Memuat mesin konversi...";
+    showResult("Memuat FFmpeg. Tunggu beberapa saat...", "loading");
 
     const blob = await convertFile(file, data.format);
 
@@ -553,12 +666,11 @@ async function sendForProcessing(data) {
       "." + data.format;
 
     const result = $("processResult");
-
     result.className = "process-result success";
-    result.textContent = "";
+    result.replaceChildren();
 
     const message = document.createElement("p");
-    message.textContent = "✓ Konversi berhasil!";
+    message.textContent = "✓ Konversi file berhasil!";
 
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
@@ -579,10 +691,9 @@ async function sendForProcessing(data) {
 
   } finally {
     button.disabled = false;
-    button.textContent = "Proses Sekarang →";
+    button.textContent = originalText || "Proses Sekarang →";
   }
 }
-
 /* TOOL EVENTS */
 
 function setupToolEvents(tool, isURLTool, isInfo, isTextTool) {
@@ -806,8 +917,10 @@ $("loginButton").addEventListener("click", () => {
     <div class="tool-form">
       <label>Email</label>
       <input type="email" placeholder="nama@email.com">
+
       <label>Password</label>
       <input type="password" placeholder="Password">
+
       <p class="form-note">
         Sistem login membutuhkan backend autentikasi.
       </p>
@@ -827,10 +940,13 @@ $("registerButton").addEventListener("click", () => {
     <div class="tool-form">
       <label>Nama</label>
       <input type="text" placeholder="Nama kamu">
+
       <label>Email</label>
       <input type="email" placeholder="nama@email.com">
+
       <label>Password</label>
       <input type="password" placeholder="Buat password">
+
       <p class="form-note">
         Pendaftaran membutuhkan backend autentikasi.
       </p>
