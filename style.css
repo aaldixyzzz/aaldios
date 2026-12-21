@@ -634,3 +634,27 @@ body.light .hero {
     padding: 20px;
   }
 }
+
+
+/* AALDIOS ICON REFRESH */
+.tool-icon {
+  color: #f4f5f8;
+  overflow: hidden;
+}
+.tool-icon .brand-svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+.tool-icon .youtube-svg { width: 27px; height: 20px; color: #ff0033; }
+.tool-icon .tiktok-svg { width: 27px; height: 27px; }
+.tool-icon .instagram-svg { width: 27px; height: 27px; }
+.tool-icon .facebook-svg { width: 27px; height: 27px; }
+.tool-icon .tool-line-svg { width: 25px; height: 25px; color: #ff9633; }
+.tool-icon.platform-youtube { background: #29212a; }
+.tool-icon.platform-tiktok { background: #20232c; }
+.tool-icon.platform-instagram { background: #2a2029; }
+.tool-icon.platform-facebook { background: #1e2635; }
+.filter-brand { width: 19px; height: 19px; display: inline-block; vertical-align: -4px; margin-right: 6px; object-fit: contain; }
+.youtube-filter { width: 20px; height: 15px; }
