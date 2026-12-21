@@ -1,23 +1,18 @@
-
 const tools = [
   {name:"YouTube to MP3",cat:"YouTube",desc:"Ekstrak audio dari video",icon:"▶"},
   {name:"YouTube Video Converter",cat:"YouTube",desc:"Konversi video",icon:"▶"},
   {name:"YouTube Audio Extractor",cat:"YouTube",desc:"Ekstrak audio",icon:"♫"},
-
   {name:"TikTok to MP3",cat:"TikTok",desc:"Ekstrak audio video",icon:"♪"},
   {name:"TikTok Video Converter",cat:"TikTok",desc:"Konversi video",icon:"♪"},
   {name:"TikTok Video to Audio",cat:"TikTok",desc:"Ubah video menjadi audio",icon:"♫"},
-
   {name:"Instagram Video Download",cat:"Instagram",desc:"Video yang diizinkan",icon:"◎"},
   {name:"Instagram to MP3",cat:"Instagram",desc:"Ekstrak audio",icon:"♫"},
   {name:"IG Reels Converter",cat:"Instagram",desc:"Konversi file Reels",icon:"◎"},
   {name:"Instagram Photo Tools",cat:"Instagram",desc:"Kelola foto",icon:"▧"},
-
   {name:"Facebook Video Download",cat:"Facebook",desc:"Video yang diizinkan",icon:"f"},
   {name:"Facebook to MP3",cat:"Facebook",desc:"Ekstrak audio",icon:"♫"},
   {name:"Facebook Video Converter",cat:"Facebook",desc:"Konversi video",icon:"f"},
   {name:"Facebook Photo Tools",cat:"Facebook",desc:"Kelola foto",icon:"▧"},
-
   {name:"Video to MP4",cat:"Video",desc:"Konversi video ke MP4",icon:"▶"},
   {name:"Video Compressor",cat:"Video",desc:"Kompres ukuran video",icon:"⇩"},
   {name:"Video Resizer",cat:"Video",desc:"Ubah ukuran video",icon:"↗"},
@@ -25,13 +20,11 @@ const tools = [
   {name:"Video Merger",cat:"Video",desc:"Gabungkan video",icon:"⊕"},
   {name:"Video Trimmer",cat:"Video",desc:"Potong video",icon:"✂"},
   {name:"Thumbnail Extractor",cat:"Video",desc:"Ambil thumbnail",icon:"▧"},
-
   {name:"Audio Converter",cat:"Audio",desc:"Konversi format audio",icon:"♫"},
   {name:"MP3 to WAV",cat:"Audio",desc:"MP3 ke WAV",icon:"♫"},
   {name:"WAV to MP3",cat:"Audio",desc:"WAV ke MP3",icon:"♫"},
   {name:"Audio Compressor",cat:"Audio",desc:"Kompres audio",icon:"≋"},
   {name:"Audio Normalizer",cat:"Audio",desc:"Normalisasi suara",icon:"≋"},
-
   {name:"Audio Trimmer",cat:"Editor",desc:"Potong audio",icon:"✂"},
   {name:"Audio Splitter",cat:"Editor",desc:"Pisahkan audio",icon:"◫"},
   {name:"Audio Merger",cat:"Editor",desc:"Gabungkan audio",icon:"⊕"},
@@ -39,22 +32,18 @@ const tools = [
   {name:"Audio Speed Changer",cat:"Editor",desc:"Atur kecepatan audio",icon:"↗"},
   {name:"Fade In / Fade Out",cat:"Editor",desc:"Transisi suara",icon:"〰"},
   {name:"Remove Silence",cat:"Editor",desc:"Deteksi bagian hening",icon:"◌"},
-
   {name:"Audio to Text",cat:"Teks",desc:"Ubah audio menjadi teks",icon:"▤"},
   {name:"Text to Speech",cat:"Teks",desc:"Ubah teks menjadi suara",icon:"♬"},
   {name:"Subtitle Generator",cat:"Teks",desc:"Buat subtitle",icon:"CC"},
   {name:"SRT Converter",cat:"Teks",desc:"Konversi subtitle",icon:"SRT"},
   {name:"TXT Converter",cat:"Teks",desc:"Kelola file teks",icon:"T"},
-
   {name:"Batch Converter",cat:"Video",desc:"Konversi banyak file",icon:"▦"},
   {name:"File Information",cat:"Audio",desc:"Informasi file",icon:"ⓘ"},
   {name:"Metadata Editor",cat:"Editor",desc:"Edit metadata",icon:"✎"}
 ];
 
 /* ELEMENTS */
-
 const $ = id => document.getElementById(id);
-
 const grid = $("toolGrid");
 const search = $("searchInput");
 const count = $("toolCount");
@@ -83,7 +72,6 @@ let favorites = storage("aal_favorites", []);
 let history = storage("aal_history", []);
 
 /* SECURITY */
-
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&":"&amp;",
@@ -95,7 +83,6 @@ function escapeHTML(value) {
 }
 
 /* HISTORY */
-
 function saveHistory(name, detail) {
   history.unshift({
     name,
@@ -104,12 +91,7 @@ function saveHistory(name, detail) {
   });
 
   history = history.slice(0, 30);
-
-  localStorage.setItem(
-    "aal_history",
-    JSON.stringify(history)
-  );
-
+  localStorage.setItem("aal_history", JSON.stringify(history));
   renderHistory();
 }
 
@@ -118,8 +100,7 @@ function renderHistory() {
   if (!activity) return;
 
   if (!history.length) {
-    activity.innerHTML =
-      '<p class="muted">Belum ada aktivitas.</p>';
+    activity.innerHTML = '<p class="muted">Belum ada aktivitas.</p>';
     return;
   }
 
@@ -136,22 +117,68 @@ function renderHistory() {
 }
 
 /* FAVORITES */
-
 function toggleFavorite(name) {
   favorites = favorites.includes(name)
     ? favorites.filter(item => item !== name)
     : [...favorites, name];
 
-  localStorage.setItem(
-    "aal_favorites",
-    JSON.stringify(favorites)
-  );
-
+  localStorage.setItem("aal_favorites", JSON.stringify(favorites));
   renderTools();
 }
 
-/* TOOL LIST */
+/* TOOL ICONS */
+function toolIconHTML(tool) {
+  const category = tool.cat;
 
+  if (category === "YouTube") {
+    return `<svg class="brand-svg youtube-svg" viewBox="0 0 48 34" role="img" aria-label="YouTube">
+      <path fill="#FF0033" d="M47 5.3a6 6 0 0 0-4.2-4.2C39.1 0 24 0 24 0S8.9 0 5.2 1.1A6 6 0 0 0 1 5.3C0 9 0 17 0 17s0 8 1 11.7a6 6 0 0 0 4.2 4.2C8.9 34 24 34 24 34s15.1 0 18.8-1.1a6 6 0 0 0 4.2-4.2C48 25 48 17 48 17s0-8-1-11.7Z"/>
+      <path fill="#fff" d="m19 24.5 13-7.5-13-7.5v15Z"/>
+    </svg>`;
+  }
+
+  if (category === "TikTok") {
+    return `<svg class="brand-svg tiktok-svg" viewBox="0 0 40 40" role="img" aria-label="TikTok">
+      <path fill="#25F4EE" d="M22 3h6c.4 4 2.4 6.7 6 8.1v6.1c-3.5-.1-6.5-1.3-9-3.4v13.1c0 6.1-4.8 10.1-10.4 10.1C8.8 37 4 32.7 4 27c0-6.4 5.7-10.9 12.4-9.6v6.3c-3.1-1-6.1.7-6.1 3.5 0 2 1.6 3.7 3.9 3.7 2.6 0 4.1-1.8 4.1-4.8V3Z"/>
+      <path fill="#FE2C55" d="M25 3h5c.4 4 2.4 6.7 6 8.1v5.2c-2.1-.1-4.1-.7-5.9-1.7-1.9-1.1-3.5-2.5-4.8-4.3V3Z"/>
+      <path fill="#111" d="M24 1h5c.4 4 2.4 6.7 6 8.1v5.2c-3.5-.1-6.5-1.3-9-3.4v13.1c0 6.1-4.8 10.1-10.4 10.1-2.3 0-4.4-.8-6-2.1 1.2.6 2.5 1 3.9 1 5.6 0 10.4-4 10.4-10.1V1Z"/>
+    </svg>`;
+  }
+
+  if (category === "Instagram") {
+    return `<svg class="brand-svg instagram-svg" viewBox="0 0 40 40" role="img" aria-label="Instagram">
+      <defs><linearGradient id="aal-instagram-gradient" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#FFDC80"/><stop offset=".35" stop-color="#F77737"/>
+        <stop offset=".68" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/>
+      </linearGradient></defs>
+      <rect x="4" y="4" width="32" height="32" rx="9" fill="none" stroke="url(#aal-instagram-gradient)" stroke-width="3.5"/>
+      <circle cx="20" cy="20" r="7.5" fill="none" stroke="url(#aal-instagram-gradient)" stroke-width="3.2"/>
+      <circle cx="29.5" cy="10.8" r="2.2" fill="#F77737"/>
+    </svg>`;
+  }
+
+  if (category === "Facebook") {
+    return `<svg class="brand-svg facebook-svg" viewBox="0 0 40 40" role="img" aria-label="Facebook">
+      <circle cx="20" cy="20" r="18" fill="#1877F2"/>
+      <path fill="#fff" d="M22.7 34V21.8h4.1l.6-4.8h-4.7v-3.1c0-1.4.4-2.3 2.4-2.3h2.5V7.3c-.4-.1-2-.2-3.8-.2-3.8 0-6.4 2.3-6.4 6.6V17h-4.3v4.8h4.3V34h5.3Z"/>
+    </svg>`;
+  }
+
+  const icons = {
+    Video: `<path d="M8 5h12l4 4h8v22H8z"/><path d="m18 14 9 5-9 5z"/>`,
+    Audio: `<path d="M18 28V8l16-3v20"/><ellipse cx="12" cy="29" rx="6" ry="4"/><ellipse cx="28" cy="25" rx="6" ry="4"/>`,
+    Editor: `<path d="m5 30 20-20 5 5-20 20H5z"/><path d="m22 13 5 5M5 5l8 8M5 5v8h8"/>`,
+    Teks: `<path d="M8 5h18l6 6v24H8z"/><path d="M26 5v7h6M13 19h14M13 25h14M13 31h9"/>`
+  };
+
+  const path = icons[category] || icons.Editor;
+
+  return `<svg class="tool-line-svg" viewBox="0 0 40 40" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${path}</g>
+  </svg>`;
+}
+
+/* RENDER TOOLS */
 function renderTools() {
   if (!grid || !search) return;
 
@@ -173,24 +200,17 @@ function renderTools() {
   });
 
   grid.innerHTML = filtered.map(tool => `
-    <article class="tool-card"
-      data-name="${escapeHTML(tool.name)}">
-
-      <div class="tool-icon">
-        ${escapeHTML(tool.icon)}
+    <article class="tool-card" data-name="${escapeHTML(tool.name)}">
+      <div class="tool-icon ${["YouTube","TikTok","Instagram","Facebook"].includes(tool.cat) ? `platform-${tool.cat.toLowerCase()}` : "tool-icon-generic"}">
+        ${toolIconHTML(tool)}
       </div>
-
       <div class="tool-info">
         <strong>${escapeHTML(tool.name)}</strong>
         <small>${escapeHTML(tool.desc)}</small>
       </div>
-
-      <button class="favorite-button
-        ${favorites.includes(tool.name) ? "active" : ""}"
-        data-favorite="${escapeHTML(tool.name)}">
+      <button class="favorite-button ${favorites.includes(tool.name) ? "active" : ""}" data-favorite="${escapeHTML(tool.name)}">
         ${favorites.includes(tool.name) ? "★" : "☆"}
       </button>
-
     </article>
   `).join("");
 
@@ -213,7 +233,6 @@ function renderTools() {
 }
 
 /* OPEN TOOL */
-
 function openTool(name) {
   const tool = tools.find(item => item.name === name);
   if (!tool) return;
@@ -223,24 +242,20 @@ function openTool(name) {
 
   modalTitle.textContent = tool.name;
   modalDescription.textContent = tool.desc;
-  modalIcon.textContent = tool.icon;
+
+  // Tampilkan ikon platform di modal juga.
+  modalIcon.innerHTML = toolIconHTML(tool);
 
   backdrop.classList.add("show");
-
   renderToolForm(tool);
 }
 
 /* TOOL FORM */
-
 function renderToolForm(tool) {
-  const urlCategory = [
-    "YouTube", "TikTok", "Instagram", "Facebook"
-  ].includes(tool.cat);
-
+  const urlCategory = ["YouTube","TikTok","Instagram","Facebook"].includes(tool.cat);
   const speech = tool.name === "Text to Speech";
   const info = tool.name === "File Information";
-  const textTool = tool.name === "TXT Converter" ||
-                   tool.name === "SRT Converter";
+  const textTool = tool.name === "TXT Converter" || tool.name === "SRT Converter";
 
   let html = "";
 
@@ -248,49 +263,37 @@ function renderToolForm(tool) {
     html = `
       <div class="tool-form">
         <label>Masukkan teks</label>
-        <textarea id="speechText"
-          placeholder="Tulis teks di sini..."></textarea>
-
+        <textarea id="speechText" placeholder="Tulis teks di sini..."></textarea>
         <label>Bahasa</label>
         <select id="speechVoice">
           <option value="id-ID">Indonesia</option>
           <option value="en-US">English</option>
         </select>
-
-        <button class="orange-button full-button"
-          id="processSpeech">Buat Suara →</button>
+        <button class="orange-button full-button" id="processSpeech">Buat Suara →</button>
       </div>`;
   } else {
     html = `
       <div class="tool-form">
-
         ${urlCategory ? `
           <label>Tempel URL konten</label>
           <div class="url-input-wrap">
-            <input type="url" id="mediaURL"
-              placeholder="https://...">
+            <input type="url" id="mediaURL" placeholder="https://...">
             <button type="button" id="pasteURL">Tempel</button>
           </div>
           <p class="form-note">
             URL halaman media akan dikirim ke COBALT.
-            Gunakan hanya konten yang kamu miliki atau
-            memiliki izin untuk mengunduhnya.
+            Gunakan hanya konten yang kamu miliki atau memiliki izin untuk mengunduhnya.
           </p>
           <div class="form-divider">ATAU UPLOAD FILE</div>
         ` : ""}
-
         <label>Pilih file dari perangkat</label>
-
         <div class="upload-area" id="uploadArea">
           <div class="upload-icon">⇧</div>
           <strong>Klik untuk memilih file</strong>
           <small>Audio, video, atau file teks</small>
-          <input type="file" id="mediaFile"
-            accept="video/*,audio/*,.srt,.txt">
+          <input type="file" id="mediaFile" accept="video/*,audio/*,.srt,.txt">
         </div>
-
         <div id="fileInfo"></div>
-
         <label>Format output</label>
         <select id="outputFormat">
           <option value="mp3">MP3 - Audio</option>
@@ -299,10 +302,7 @@ function renderToolForm(tool) {
           <option value="webm">WEBM - Video</option>
           <option value="gif">GIF - Animasi</option>
         </select>
-
-        <button class="orange-button full-button"
-          id="processMedia">Proses Sekarang →</button>
-
+        <button class="orange-button full-button" id="processMedia">Proses Sekarang →</button>
         <div id="processResult"></div>
       </div>`;
   }
@@ -310,8 +310,6 @@ function renderToolForm(tool) {
   modalContent.innerHTML = html;
   setupToolEvents(tool, urlCategory, info, textTool);
 }
-/* LOAD FFMPEG */
-
 async function loadFFmpeg() {
   if (ffmpegInstance) return ffmpegInstance;
   if (ffmpegLoading) return ffmpegLoading;
@@ -483,7 +481,8 @@ async function convertFile(file, format) {
 
 /* COBALT BACKEND */
 
-const COBALT_API = "https://cobalt-tools-production-f8f07d44.up.railway.app/";
+const COBALT_API =
+  "https://cobalt-tools-production-f8f07d44.up.railway.app/";
 
 function cobaltErrorMessage(payload, status) {
   const code = payload?.error?.code || payload?.text || "";
@@ -623,8 +622,6 @@ async function sendForProcessing(data) {
   try {
     button.disabled = true;
 
-    // URL halaman media dikirim ke COBALT.
-    // Jangan fetch URL halaman sebagai file biasa.
     if (!data.file && data.url) {
       showResult("Menghubungkan ke COBALT Railway...", "loading");
       button.textContent = "Menghubungkan ke COBALT...";
