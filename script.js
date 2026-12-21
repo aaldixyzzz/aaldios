@@ -1,95 +1,87 @@
 const tools = [
-  // YOUTUBE
-  {name:"YouTube to MP3",cat:"YouTube",desc:"Ekstrak audio dari video",icon:"▶",brand:"youtube"},
-  {name:"YouTube Video Converter",cat:"YouTube",desc:"Konversi video YouTube",icon:"▶",brand:"youtube"},
-  {name:"YouTube Audio Extractor",cat:"YouTube",desc:"Ambil audio dari file milikmu",icon:"♫",brand:"youtube"},
+  {name:"YouTube to MP3",cat:"YouTube",desc:"Ekstrak audio dari video",icon:"▶"},
+  {name:"YouTube Video Converter",cat:"YouTube",desc:"Konversi video",icon:"▶"},
+  {name:"YouTube Audio Extractor",cat:"YouTube",desc:"Ekstrak audio",icon:"♫"},
 
-  // TIKTOK
-  {name:"TikTok to MP3",cat:"TikTok",desc:"Ekstrak audio video",icon:"♪",brand:"tiktok"},
-  {name:"TikTok Video Converter",cat:"TikTok",desc:"Konversi video TikTok",icon:"♪",brand:"tiktok"},
-  {name:"TikTok Video to Audio",cat:"TikTok",desc:"Ubah video menjadi audio",icon:"♫",brand:"tiktok"},
+  {name:"TikTok to MP3",cat:"TikTok",desc:"Ekstrak audio video",icon:"♪"},
+  {name:"TikTok Video Converter",cat:"TikTok",desc:"Konversi video",icon:"♪"},
+  {name:"TikTok Video to Audio",cat:"TikTok",desc:"Ubah video menjadi audio",icon:"♫"},
 
-  // INSTAGRAM
-  {name:"Instagram Video Download",cat:"Instagram",desc:"Untuk video yang diizinkan",icon:"◎",brand:"instagram"},
-  {name:"Instagram to MP3",cat:"Instagram",desc:"Ekstrak audio video",icon:"♫",brand:"instagram"},
-  {name:"IG Reels Converter",cat:"Instagram",desc:"Konversi file Reels milikmu",icon:"◎",brand:"instagram"},
-  {name:"Instagram Photo Tools",cat:"Instagram",desc:"Kelola foto milikmu",icon:"▧",brand:"instagram"},
+  {name:"Instagram Video Download",cat:"Instagram",desc:"Video yang diizinkan",icon:"◎"},
+  {name:"Instagram to MP3",cat:"Instagram",desc:"Ekstrak audio",icon:"♫"},
+  {name:"IG Reels Converter",cat:"Instagram",desc:"Konversi file Reels",icon:"◎"},
+  {name:"Instagram Photo Tools",cat:"Instagram",desc:"Kelola foto",icon:"▧"},
 
-  // FACEBOOK
-  {name:"Facebook Video Download",cat:"Facebook",desc:"Untuk video yang diizinkan",icon:"f",brand:"facebook"},
-  {name:"Facebook to MP3",cat:"Facebook",desc:"Ekstrak audio video",icon:"♫",brand:"facebook"},
-  {name:"Facebook Video Converter",cat:"Facebook",desc:"Konversi video milikmu",icon:"f",brand:"facebook"},
-  {name:"Facebook Photo Tools",cat:"Facebook",desc:"Kelola foto milikmu",icon:"▧",brand:"facebook"},
+  {name:"Facebook Video Download",cat:"Facebook",desc:"Video yang diizinkan",icon:"f"},
+  {name:"Facebook to MP3",cat:"Facebook",desc:"Ekstrak audio",icon:"♫"},
+  {name:"Facebook Video Converter",cat:"Facebook",desc:"Konversi video",icon:"f"},
+  {name:"Facebook Photo Tools",cat:"Facebook",desc:"Kelola foto",icon:"▧"},
 
-  // VIDEO
   {name:"Video to MP4",cat:"Video",desc:"Konversi video ke MP4",icon:"▶"},
   {name:"Video Compressor",cat:"Video",desc:"Kompres ukuran video",icon:"⇩"},
   {name:"Video Resizer",cat:"Video",desc:"Ubah ukuran video",icon:"↗"},
   {name:"Video to GIF",cat:"Video",desc:"Konversi video ke GIF",icon:"GIF"},
-  {name:"Video Merger",cat:"Video",desc:"Gabungkan beberapa video",icon:"⊕"},
+  {name:"Video Merger",cat:"Video",desc:"Gabungkan video",icon:"⊕"},
   {name:"Video Trimmer",cat:"Video",desc:"Potong video",icon:"✂"},
-  {name:"Thumbnail Extractor",cat:"Video",desc:"Ambil gambar thumbnail",icon:"▧"},
+  {name:"Thumbnail Extractor",cat:"Video",desc:"Ambil thumbnail",icon:"▧"},
 
-  // AUDIO
   {name:"Audio Converter",cat:"Audio",desc:"Konversi format audio",icon:"♫"},
-  {name:"MP3 to WAV",cat:"Audio",desc:"Ubah MP3 ke WAV",icon:"♫"},
-  {name:"WAV to MP3",cat:"Audio",desc:"Ubah WAV ke MP3",icon:"♫"},
-  {name:"Audio Compressor",cat:"Audio",desc:"Kompres file audio",icon:"≋"},
-  {name:"Audio Normalizer",cat:"Audio",desc:"Samakan tingkat suara",icon:"≋"},
+  {name:"MP3 to WAV",cat:"Audio",desc:"MP3 ke WAV",icon:"♫"},
+  {name:"WAV to MP3",cat:"Audio",desc:"WAV ke MP3",icon:"♫"},
+  {name:"Audio Compressor",cat:"Audio",desc:"Kompres audio",icon:"≋"},
+  {name:"Audio Normalizer",cat:"Audio",desc:"Normalisasi suara",icon:"≋"},
 
-  // EDITOR
   {name:"Audio Trimmer",cat:"Editor",desc:"Potong audio",icon:"✂"},
   {name:"Audio Splitter",cat:"Editor",desc:"Pisahkan audio",icon:"◫"},
   {name:"Audio Merger",cat:"Editor",desc:"Gabungkan audio",icon:"⊕"},
   {name:"Volume Changer",cat:"Editor",desc:"Atur volume audio",icon:"◖"},
-  {name:"Audio Speed Changer",cat:"Editor",desc:"Ubah kecepatan audio",icon:"↗"},
-  {name:"Fade In / Fade Out",cat:"Editor",desc:"Atur transisi suara",icon:"〰"},
+  {name:"Audio Speed Changer",cat:"Editor",desc:"Atur kecepatan audio",icon:"↗"},
+  {name:"Fade In / Fade Out",cat:"Editor",desc:"Transisi suara",icon:"〰"},
   {name:"Remove Silence",cat:"Editor",desc:"Deteksi bagian hening",icon:"◌"},
 
-  // TEKS
   {name:"Audio to Text",cat:"Teks",desc:"Ubah audio menjadi teks",icon:"▤"},
   {name:"Text to Speech",cat:"Teks",desc:"Ubah teks menjadi suara",icon:"♬"},
   {name:"Subtitle Generator",cat:"Teks",desc:"Buat subtitle",icon:"CC"},
-  {name:"SRT Converter",cat:"Teks",desc:"Konversi file subtitle",icon:"SRT"},
+  {name:"SRT Converter",cat:"Teks",desc:"Konversi subtitle",icon:"SRT"},
   {name:"TXT Converter",cat:"Teks",desc:"Kelola file teks",icon:"T"},
 
-  // LAINNYA
   {name:"Batch Converter",cat:"Video",desc:"Konversi banyak file",icon:"▦"},
-  {name:"File Information",cat:"Audio",desc:"Lihat informasi file",icon:"ⓘ"},
-  {name:"Metadata Editor",cat:"Editor",desc:"Edit informasi media",icon:"✎"}
+  {name:"File Information",cat:"Audio",desc:"Informasi file",icon:"ⓘ"},
+  {name:"Metadata Editor",cat:"Editor",desc:"Edit metadata",icon:"✎"}
 ];
-
-/* BRAND ICON */
-
-const brandIcons = {
-  youtube:"https://cdn.simpleicons.org/youtube/FF0033",
-  tiktok:"https://cdn.simpleicons.org/tiktok/FFFFFF",
-  instagram:"https://cdn.simpleicons.org/instagram/E4405F",
-  facebook:"https://cdn.simpleicons.org/facebook/0866FF"
-};
 
 /* ELEMENTS */
 
-const grid = document.getElementById("toolGrid");
-const search = document.getElementById("searchInput");
-const count = document.getElementById("toolCount");
-const empty = document.getElementById("emptyState");
+const $ = id => document.getElementById(id);
+
+const grid = $("toolGrid");
+const search = $("searchInput");
+const count = $("toolCount");
+const empty = $("emptyState");
+const backdrop = $("modalBackdrop");
+const modalTitle = $("modalTitle");
+const modalDescription = $("modalDescription");
+const modalIcon = $("modalIcon");
+const modalContent = $("modalContent");
 
 let currentCategory = "Semua";
+let selectedTool = null;
+let selectedFile = null;
+let ffmpegInstance = null;
+let ffmpegLoading = null;
 
-function loadStorage(key, fallback) {
+function storage(key, fallback) {
   try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value ?? fallback;
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
     return fallback;
   }
 }
 
-let favorites = loadStorage("aal_favorites", []);
-let history = loadStorage("aal_history", []);
+let favorites = storage("aal_favorites", []);
+let history = storage("aal_history", []);
 
-/* SAFE HTML */
+/* SECURITY */
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -101,90 +93,9 @@ function escapeHTML(value) {
   })[char]);
 }
 
-/* RENDER TOOLS */
+/* HISTORY */
 
-function renderTools() {
-  const term = search.value.toLowerCase();
-
-  const filtered = tools.filter(tool => {
-    const categoryMatch =
-      currentCategory === "Semua" ||
-      (currentCategory === "Favorit"
-        ? favorites.includes(tool.name)
-        : tool.cat === currentCategory);
-
-    const searchMatch =
-      tool.name.toLowerCase().includes(term) ||
-      tool.desc.toLowerCase().includes(term) ||
-      tool.cat.toLowerCase().includes(term);
-
-    return categoryMatch && searchMatch;
-  });
-
-  grid.innerHTML = filtered.map(tool => {
-    const isFavorite = favorites.includes(tool.name);
-
-    const icon = tool.brand
-      ? `<img src="${brandIcons[tool.brand]}"
-          alt="${tool.brand}"
-          onerror="this.style.display='none';
-          this.parentElement.textContent='${tool.icon}'">`
-      : escapeHTML(tool.icon);
-
-    return `
-      <article class="tool-card"
-        data-name="${escapeHTML(tool.name)}">
-
-        <div class="tool-icon">${icon}</div>
-
-        <div class="tool-info">
-          <strong>${escapeHTML(tool.name)}</strong>
-          <small>${escapeHTML(tool.desc)}</small>
-        </div>
-
-        <button class="favorite-button
-          ${isFavorite ? "active" : ""}"
-          data-favorite="${escapeHTML(tool.name)}"
-          title="Favorit">
-          ${isFavorite ? "★" : "☆"}
-        </button>
-
-      </article>
-    `;
-  }).join("");
-
-  count.textContent = filtered.length + " fitur";
-  empty.hidden = filtered.length > 0;
-
-  document.querySelectorAll(".tool-card").forEach(card => {
-    card.addEventListener("click", event => {
-      if (event.target.closest(".favorite-button")) return;
-      openTool(card.dataset.name);
-    });
-  });
-
-  document.querySelectorAll("[data-favorite]").forEach(button => {
-    button.addEventListener("click", event => {
-      event.stopPropagation();
-      toggleFavorite(button.dataset.favorite);
-    });
-  });
-}
-
-/* MODAL ELEMENTS */
-
-const backdrop = document.getElementById("modalBackdrop");
-const modalTitle = document.getElementById("modalTitle");
-const modalDescription = document.getElementById("modalDescription");
-const modalIcon = document.getElementById("modalIcon");
-const modalContent = document.getElementById("modalContent");
-
-let selectedTool = null;
-let selectedFile = null;
-
-/* SAVE HISTORY */
-
-function saveHistory(name, detail = "") {
+function saveHistory(name, detail) {
   history.unshift({
     name,
     detail,
@@ -193,16 +104,16 @@ function saveHistory(name, detail = "") {
 
   history = history.slice(0, 30);
 
-  localStorage.setItem("aal_history", JSON.stringify(history));
+  localStorage.setItem(
+    "aal_history",
+    JSON.stringify(history)
+  );
 
   renderHistory();
 }
 
-/* RENDER HISTORY */
-
 function renderHistory() {
-  const activity = document.getElementById("activityList");
-
+  const activity = $("activityList");
   if (!activity) return;
 
   if (!history.length) {
@@ -226,11 +137,9 @@ function renderHistory() {
 /* FAVORITES */
 
 function toggleFavorite(name) {
-  if (favorites.includes(name)) {
-    favorites = favorites.filter(item => item !== name);
-  } else {
-    favorites.push(name);
-  }
+  favorites = favorites.includes(name)
+    ? favorites.filter(item => item !== name)
+    : [...favorites, name];
 
   localStorage.setItem(
     "aal_favorites",
@@ -240,11 +149,72 @@ function toggleFavorite(name) {
   renderTools();
 }
 
+/* TOOL LIST */
+
+function renderTools() {
+  if (!grid || !search) return;
+
+  const term = search.value.toLowerCase();
+
+  const filtered = tools.filter(tool => {
+    const categoryMatch =
+      currentCategory === "Semua" ||
+      (currentCategory === "Favorit"
+        ? favorites.includes(tool.name)
+        : tool.cat === currentCategory);
+
+    const searchMatch =
+      tool.name.toLowerCase().includes(term) ||
+      tool.desc.toLowerCase().includes(term) ||
+      tool.cat.toLowerCase().includes(term);
+
+    return categoryMatch && searchMatch;
+  });
+
+  grid.innerHTML = filtered.map(tool => `
+    <article class="tool-card"
+      data-name="${escapeHTML(tool.name)}">
+
+      <div class="tool-icon">
+        ${escapeHTML(tool.icon)}
+      </div>
+
+      <div class="tool-info">
+        <strong>${escapeHTML(tool.name)}</strong>
+        <small>${escapeHTML(tool.desc)}</small>
+      </div>
+
+      <button class="favorite-button
+        ${favorites.includes(tool.name) ? "active" : ""}"
+        data-favorite="${escapeHTML(tool.name)}">
+        ${favorites.includes(tool.name) ? "★" : "☆"}
+      </button>
+
+    </article>
+  `).join("");
+
+  count.textContent = filtered.length + " fitur";
+  empty.hidden = filtered.length > 0;
+
+  document.querySelectorAll(".tool-card").forEach(card => {
+    card.addEventListener("click", event => {
+      if (event.target.closest(".favorite-button")) return;
+      openTool(card.dataset.name);
+    });
+  });
+
+  document.querySelectorAll("[data-favorite]").forEach(button => {
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleFavorite(button.dataset.favorite);
+    });
+  });
+}
+
 /* OPEN TOOL */
 
 function openTool(name) {
   const tool = tools.find(item => item.name === name);
-
   if (!tool) return;
 
   selectedTool = tool;
@@ -262,229 +232,447 @@ function openTool(name) {
 /* TOOL FORM */
 
 function renderToolForm(tool) {
-  const isURLTool = [
-    "YouTube",
-    "TikTok",
-    "Instagram",
-    "Facebook"
+  const urlCategory = [
+    "YouTube", "TikTok", "Instagram", "Facebook"
   ].includes(tool.cat);
 
-  const isAudioText = tool.name === "Audio to Text";
-  const isTextSpeech = tool.name === "Text to Speech";
+  const speech = tool.name === "Text to Speech";
+  const info = tool.name === "File Information";
+  const textTool = tool.name === "TXT Converter" ||
+                   tool.name === "SRT Converter";
 
   let html = "";
 
-  if (isURLTool) {
-    html = `
-      <div class="tool-form">
-
-        <label>Tempel URL video atau postingan</label>
-
-        <div class="url-input-wrap">
-          <input
-            type="url"
-            id="mediaURL"
-            placeholder="https://www.youtube.com/watch?v=..."
-            autocomplete="off"
-          >
-
-          <button type="button" id="pasteURL">
-            Tempel
-          </button>
-        </div>
-
-        <label>Format output</label>
-
-        <select id="outputFormat">
-          <option value="mp3">MP3 - Audio</option>
-          <option value="mp4">MP4 - Video</option>
-          <option value="wav">WAV - Audio</option>
-          <option value="webm">WEBM - Video</option>
-        </select>
-
-        <button class="orange-button full-button"
-          id="processMedia">
-          Proses Sekarang →
-        </button>
-
-        <p class="form-note">
-          Gunakan URL konten milikmu atau konten yang
-          kamu punya izin untuk mengunduhnya.
-        </p>
-
-        <div id="processResult"></div>
-      </div>
-    `;
-  } else if (isTextSpeech) {
+  if (speech) {
     html = `
       <div class="tool-form">
         <label>Masukkan teks</label>
-
         <textarea id="speechText"
-          placeholder="Tulis teks yang ingin diubah menjadi suara..."></textarea>
+          placeholder="Tulis teks di sini..."></textarea>
 
-        <label>Pilih suara</label>
-
+        <label>Bahasa</label>
         <select id="speechVoice">
-          <option value="id-ID">Bahasa Indonesia</option>
+          <option value="id-ID">Indonesia</option>
           <option value="en-US">English</option>
         </select>
 
         <button class="orange-button full-button"
-          id="processSpeech">
-          Buat Suara →
-        </button>
-
-        <audio id="speechPreview" controls></audio>
-      </div>
-    `;
+          id="processSpeech">Buat Suara →</button>
+      </div>`;
   } else {
     html = `
       <div class="tool-form">
+
+        ${urlCategory ? `
+          <label>Tempel URL konten</label>
+          <div class="url-input-wrap">
+            <input type="url" id="mediaURL"
+              placeholder="https://...">
+            <button type="button" id="pasteURL">Tempel</button>
+          </div>
+          <p class="form-note">
+            URL halaman YouTube/TikTok/Instagram tidak otomatis
+            menjadi file media. Gunakan file yang kamu miliki
+            atau URL file media langsung yang mengizinkan akses.
+          </p>
+          <div class="form-divider">ATAU UPLOAD FILE</div>
+        ` : ""}
 
         <label>Pilih file dari perangkat</label>
 
         <div class="upload-area" id="uploadArea">
           <div class="upload-icon">⇧</div>
           <strong>Klik untuk memilih file</strong>
-          <small>atau pilih file dari penyimpanan perangkat</small>
-
+          <small>Audio, video, atau file teks</small>
           <input type="file" id="mediaFile"
-            accept="video/*,audio/*,image/*,.srt,.txt">
+            accept="video/*,audio/*,.srt,.txt">
         </div>
 
         <div id="fileInfo"></div>
 
         <label>Format output</label>
-
         <select id="outputFormat">
-          <option value="mp3">MP3</option>
-          <option value="mp4">MP4</option>
-          <option value="wav">WAV</option>
-          <option value="webm">WEBM</option>
-          <option value="gif">GIF</option>
+          <option value="mp3">MP3 - Audio</option>
+          <option value="wav">WAV - Audio</option>
+          <option value="mp4">MP4 - Video</option>
+          <option value="webm">WEBM - Video</option>
+          <option value="gif">GIF - Animasi</option>
         </select>
 
         <button class="orange-button full-button"
-          id="processMedia">
-          Proses File →
-        </button>
+          id="processMedia">Proses Sekarang →</button>
 
         <div id="processResult"></div>
-
-      </div>
-    `;
+      </div>`;
   }
 
   modalContent.innerHTML = html;
+  setupToolEvents(tool, urlCategory, info, textTool);
+}
+ccessfully.");
 
-  setupToolEvents(tool, isURLTool, isTextSpeech);
+/* LOAD FFMPEG */
+
+async function loadFFmpeg() {
+  if (ffmpegInstance) return ffmpegInstance;
+  if (ffmpegLoading) return ffmpegLoading;
+
+  ffmpegLoading = (async () => {
+    const { FFmpeg } =
+      await import("https://esm.sh/@ffmpeg/ffmpeg@0.12.10");
+
+    const { toBlobURL } =
+      await import("https://esm.sh/@ffmpeg/util@0.12.1");
+
+    const ffmpeg = new FFmpeg();
+
+    ffmpeg.on("progress", ({ progress }) => {
+      const percent = Math.round(progress * 100);
+      showResult(
+        `Sedang memproses file... ${percent}%`,
+        "loading"
+      );
+    });
+
+    const base =
+      "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
+
+    await ffmpeg.load({
+      coreURL: await toBlobURL(
+        `${base}/ffmpeg-core.js`,
+        "text/javascript"
+      ),
+      wasmURL: await toBlobURL(
+        `${base}/ffmpeg-core.wasm`,
+        "application/wasm"
+      )
+    });
+
+    ffmpegInstance = ffmpeg;
+    return ffmpeg;
+  })();
+
+  try {
+    return await ffmpegLoading;
+  } catch (error) {
+    ffmpegLoading = null;
+    throw error;
+  }
+}
+
+/* RESULT */
+
+function showResult(message, type = "info") {
+  const result = $("processResult");
+  if (!result) return;
+
+  result.className = "process-result " + type;
+  result.textContent = message;
+}
+
+/* DOWNLOAD */
+
+function downloadResult(blob, filename) {
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* CONVERT FILE */
+
+async function convertFile(file, format) {
+  const ffmpeg = await loadFFmpeg();
+
+  const extension =
+    file.name.split(".").pop().toLowerCase()
+      .replace(/[^a-z0-9]/g, "") || "bin";
+
+  const input = `input.${extension}`;
+  const output = `output.${format}`;
+
+  await ffmpeg.writeFile(
+    input,
+    new Uint8Array(await file.arrayBuffer())
+  );
+
+  let args;
+
+  switch (format) {
+    case "mp3":
+      args = [
+        "-i", input,
+        "-vn",
+        "-b:a", "192k",
+        "-y", output
+      ];
+      break;
+
+    case "wav":
+      args = [
+        "-i", input,
+        "-vn",
+        "-c:a", "pcm_s16le",
+        "-y", output
+      ];
+      break;
+
+    case "mp4":
+      args = [
+        "-i", input,
+        "-c:v", "libx264",
+        "-preset", "ultrafast",
+        "-crf", "28",
+        "-c:a", "aac",
+        "-y", output
+      ];
+      break;
+
+    case "webm":
+      args = [
+        "-i", input,
+        "-c:v", "libvpx",
+        "-deadline", "realtime",
+        "-cpu-used", "5",
+        "-c:a", "libopus",
+        "-y", output
+      ];
+      break;
+
+    case "gif":
+      args = [
+        "-i", input,
+        "-vf", "fps=12,scale=640:-1",
+        "-y", output
+      ];
+      break;
+
+    default:
+      throw new Error("Format output tidak didukung.");
+  }
+
+  try {
+    await ffmpeg.exec(args);
+
+    const result = await ffmpeg.readFile(output);
+
+    const mime = {
+      mp3: "audio/mpeg",
+      wav: "audio/wav",
+      mp4: "video/mp4",
+      webm: "video/webm",
+      gif: "image/gif"
+    };
+
+    return new Blob(
+      [result],
+      { type: mime[format] }
+    );
+
+  } finally {
+    try { await ffmpeg.deleteFile(input); } catch {}
+    try { await ffmpeg.deleteFile(output); } catch {}
+  }
+}
+
+/* PROCESS FILE */
+
+async function sendForProcessing(data) {
+  const button = $("processMedia");
+
+  try {
+    button.disabled = true;
+    button.textContent = "Menyiapkan mesin...";
+
+    let file = data.file;
+
+    // Support direct media URLs when CORS permits.
+    if (!file && data.url) {
+      const response = await fetch(data.url);
+
+      if (!response.ok) {
+        throw new Error("URL file tidak dapat diakses.");
+      }
+
+      const blob = await response.blob();
+
+      if (!blob.type.startsWith("video/") &&
+          !blob.type.startsWith("audio/")) {
+        throw new Error(
+          "URL harus mengarah langsung ke file audio atau video."
+        );
+      }
+
+      const ext = data.format;
+      file = new File(
+        [blob],
+        `aal dios-source.${ext}`.replace(" ", ""),
+        { type: blob.type }
+      );
+    }
+
+    if (!file) {
+      throw new Error("Pilih file terlebih dahulu.");
+    }
+
+    if (file.size > 100 * 1024 * 1024) {
+      throw new Error(
+        "File maksimal 100 MB untuk tahap awal."
+      );
+    }
+
+    button.textContent = "Memproses...";
+
+    if (data.tool === "File Information") {
+      showResult(
+        `Nama: ${file.name}\nUkuran: ${(file.size / 1048576).toFixed(2)} MB\nTipe: ${file.type || "Tidak diketahui"}`,
+        "success"
+      );
+
+      saveHistory(data.tool, "Informasi file dibuka");
+      return;
+    }
+
+    showResult(
+      "Memuat FFmpeg. Tunggu beberapa saat...",
+      "loading"
+    );
+
+    const blob = await convertFile(file, data.format);
+
+    const filename =
+      "AALDIOS-" +
+      file.name.replace(/\.[^.]+$/, "") +
+      "." + data.format;
+
+    const result = $("processResult");
+
+    result.className = "process-result success";
+    result.textContent = "";
+
+    const message = document.createElement("p");
+    message.textContent = "✓ Konversi berhasil!";
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.textContent = "Download hasil →";
+    link.style.display = "block";
+    link.style.marginTop = "12px";
+    link.style.color = "#ff8b24";
+    link.style.fontWeight = "bold";
+
+    result.append(message, link);
+
+    saveHistory(data.tool, "Berhasil: " + filename);
+
+  } catch (error) {
+    console.error("AALDIOS Error:", error);
+    showResult(error.message || "Proses gagal.", "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Proses Sekarang →";
+  }
 }
 
 /* TOOL EVENTS */
 
-function setupToolEvents(tool, isURLTool, isTextSpeech) {
+function setupToolEvents(tool, isURLTool, isInfo, isTextTool) {
+  const paste = $("pasteURL");
 
-  const pasteButton = document.getElementById("pasteURL");
-
-  if (pasteButton) {
-    pasteButton.addEventListener("click", async () => {
+  if (paste) {
+    paste.addEventListener("click", async () => {
       try {
-        const value = await navigator.clipboard.readText();
-
-        document.getElementById("mediaURL").value = value;
-
+        $("mediaURL").value =
+          await navigator.clipboard.readText();
       } catch {
         showResult(
-          "Clipboard tidak bisa diakses. Tempel URL secara manual.",
+          "Clipboard tidak tersedia. Tempel URL secara manual.",
           "error"
         );
       }
     });
   }
 
-  const fileInput = document.getElementById("mediaFile");
+  const fileInput = $("mediaFile");
 
   if (fileInput) {
     fileInput.addEventListener("change", () => {
       selectedFile = fileInput.files[0] || null;
 
-      const info = document.getElementById("fileInfo");
+      const info = $("fileInfo");
+      info.textContent = "";
 
-      if (!selectedFile) {
-        info.innerHTML = "";
-        return;
-      }
+      if (!selectedFile) return;
 
-      info.innerHTML = `
-        <div class="selected-file">
-          <strong>${escapeHTML(selectedFile.name)}</strong>
-          <small>${(selectedFile.size / 1024 / 1024).toFixed(2)} MB</small>
-        </div>
-      `;
+      const label = document.createElement("div");
+      label.className = "selected-file";
+      label.textContent =
+        `${selectedFile.name} (${(selectedFile.size / 1048576).toFixed(2)} MB)`;
+
+      info.appendChild(label);
     });
   }
 
-  const processButton = document.getElementById("processMedia");
+  const process = $("processMedia");
 
-  if (processButton) {
-    processButton.addEventListener("click", async () => {
+  if (process) {
+    process.addEventListener("click", async () => {
+      const url = $("mediaURL")
+        ? $("mediaURL").value.trim()
+        : "";
 
-      const urlInput = document.getElementById("mediaURL");
-      const formatInput = document.getElementById("outputFormat");
+      const format = $("outputFormat").value;
 
-      const url = urlInput ? urlInput.value.trim() : "";
-      const format = formatInput ? formatInput.value : "";
-
-      if (isURLTool) {
-
-        if (!url) {
-          showResult("Tempel URL terlebih dahulu.", "error");
-          return;
-        }
-
+      if (isURLTool && url) {
         try {
           const parsed = new URL(url);
 
           if (!["http:", "https:"].includes(parsed.protocol)) {
-            throw new Error("URL tidak valid");
+            throw new Error();
           }
-
         } catch {
-          showResult("URL yang kamu masukkan tidak valid.", "error");
+          showResult("URL tidak valid.", "error");
           return;
         }
+      }
 
-      } else if (!selectedFile) {
-
-        showResult("Pilih file terlebih dahulu.", "error");
+      if (!selectedFile && !url) {
+        showResult("Pilih file atau masukkan URL.", "error");
         return;
       }
 
       await sendForProcessing({
-        url: isURLTool ? url : null,
         file: selectedFile,
+        url,
         format,
         tool: tool.name
       });
     });
   }
 
-  const speechButton = document.getElementById("processSpeech");
+  const speech = $("processSpeech");
 
-  if (speechButton) {
-    speechButton.addEventListener("click", () => {
-
-      const text = document.getElementById("speechText").value.trim();
-      const language = document.getElementById("speechVoice").value;
+  if (speech) {
+    speech.addEventListener("click", () => {
+      const text = $("speechText").value.trim();
+      const language = $("speechVoice").value;
 
       if (!text) {
         showResult("Masukkan teks terlebih dahulu.", "error");
         return;
       }
 
-      if (!("speechSynthesis" in window)) {
-        showResult("Browser tidak mendukung Text to Speech.", "error");
+      if (!window.speechSynthesis) {
+        showResult("Browser tidak mendukung fitur suara.", "error");
         return;
       }
 
@@ -492,167 +680,51 @@ function setupToolEvents(tool, isURLTool, isTextSpeech) {
 
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = language;
-
       speechSynthesis.speak(utterance);
 
-      saveHistory(tool.name, "Text berhasil dibacakan");
-
-      showResult("Suara sedang diputar.", "success");
+      saveHistory(tool.name, "Teks dibacakan");
     });
   }
 }
 
-/* PROCESSING API */
-
-async function sendForProcessing(data) {
-
-  const button = document.getElementById("processMedia");
-
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Memproses...";
-  }
-
-  showResult("Menghubungkan ke mesin pemrosesan...", "loading");
-
-  try {
-
-    const formData = new FormData();
-
-    formData.append("tool", data.tool);
-    formData.append("format", data.format);
-
-    if (data.url) {
-      formData.append("url", data.url);
-    }
-
-    if (data.file) {
-      formData.append("file", data.file);
-    }
-
-    /*
-      Backend endpoint yang perlu dibuat:
-      /api/process
-
-      Endpoint ini belum tersedia hanya dengan
-      mengunggah script.js ke GitHub.
-    */
-
-    const response = await fetch("/api/process", {
-      method: "POST",
-      body: formData
-    });
-
-    if (!response.ok) {
-      throw new Error(
-        "Mesin pemrosesan belum tersedia atau terjadi kesalahan."
-      );
-    }
-
-    const result = await response.json();
-
-    if (!result.downloadUrl) {
-      throw new Error("Link hasil tidak ditemukan.");
-    }
-
-    saveHistory(data.tool, "Pemrosesan berhasil");
-
-    showResult(`
-      <strong>Berhasil diproses!</strong>
-      <a href="${escapeHTML(result.downloadUrl)}"
-        target="_blank" rel="noopener">
-        Download hasil →
-      </a>
-    `, "success", true);
-
-  } catch (error) {
-
-    showResult(
-      error.message || "Pemrosesan gagal.",
-      "error"
-    );
-
-  } finally {
-
-    if (button) {
-      button.disabled = false;
-      button.textContent = "Proses Sekarang →";
-    }
-  }
-}
-
-/* RESULT MESSAGE */
-
-function showResult(message, type = "info", isHTML = false) {
-
-  const result = document.getElementById("processResult");
-
-  if (!result) return;
-
-  result.className = "process-result " + type;
-
-  if (isHTML) {
-    result.innerHTML = message;
-  } else {
-    result.textContent = message;
-  }
-}
-
-/* CLOSE MODAL */
+/* MODAL */
 
 function closeModal() {
   backdrop.classList.remove("show");
-  speechSynthesis.cancel();
+
+  if (window.speechSynthesis) {
+    speechSynthesis.cancel();
+  }
 }
 
-document.getElementById("modalClose")
-  .addEventListener("click", closeModal);
+$("modalClose").addEventListener("click", closeModal);
 
 backdrop.addEventListener("click", event => {
   if (event.target === backdrop) closeModal();
 });
 
-/* CLEAR HISTORY */
-
-document.getElementById("clearHistory")
-  .addEventListener("click", () => {
-
-    if (!confirm("Hapus semua riwayat aktivitas?")) return;
-
-    history = [];
-
-    localStorage.removeItem("aal_history");
-
-    renderHistory();
-  });
-
 /* SEARCH */
 
 search.addEventListener("input", renderTools);
 
-/* CATEGORY FILTER */
+/* FILTER */
 
 document.querySelectorAll(".filter").forEach(button => {
-
   button.addEventListener("click", () => {
-
     document.querySelectorAll(".filter")
       .forEach(item => item.classList.remove("active"));
 
     button.classList.add("active");
-
     currentCategory = button.dataset.category;
 
     renderTools();
   });
 });
 
-/* SIDEBAR FAVORITES */
+/* SIDEBAR */
 
 document.querySelectorAll(".nav-link").forEach(link => {
-
   link.addEventListener("click", () => {
-
     document.querySelectorAll(".nav-link")
       .forEach(item => item.classList.remove("active"));
 
@@ -663,134 +735,128 @@ document.querySelectorAll(".nav-link").forEach(link => {
     if (text.includes("favorit")) {
       currentCategory = "Favorit";
       renderTools();
+      $("tools").scrollIntoView({behavior:"smooth"});
     }
 
     if (text.includes("riwayat")) {
-      document.getElementById("activity")
-        .scrollIntoView({behavior:"smooth"});
+      $("activity").scrollIntoView({behavior:"smooth"});
     }
 
     if (text.includes("beranda")) {
       currentCategory = "Semua";
       renderTools();
+      $("home").scrollIntoView({behavior:"smooth"});
     }
   });
 });
 
-/* NAVIGATION BUTTONS */
+/* NAVIGATION */
 
-document.getElementById("startButton")
-  .addEventListener("click", () => {
-    document.getElementById("tools")
-      .scrollIntoView({behavior:"smooth"});
-  });
+$("startButton").addEventListener("click", () => {
+  $("tools").scrollIntoView({behavior:"smooth"});
+});
 
-document.getElementById("allToolsButton")
-  .addEventListener("click", () => {
-    currentCategory = "Semua";
+$("allToolsButton").addEventListener("click", () => {
+  currentCategory = "Semua";
 
-    document.querySelectorAll(".filter")
-      .forEach(item => item.classList.remove("active"));
+  document.querySelectorAll(".filter")
+    .forEach(item => item.classList.remove("active"));
 
-    document.querySelector('[data-category="Semua"]')
-      .classList.add("active");
+  document.querySelector('[data-category="Semua"]')
+    .classList.add("active");
 
-    renderTools();
+  renderTools();
+  $("tools").scrollIntoView({behavior:"smooth"});
+});
 
-    document.getElementById("tools")
-      .scrollIntoView({behavior:"smooth"});
-  });
+/* CLEAR HISTORY */
+
+$("clearHistory").addEventListener("click", () => {
+  if (!confirm("Hapus semua riwayat?")) return;
+
+  history = [];
+  localStorage.removeItem("aal_history");
+  renderHistory();
+});
 
 /* THEME */
 
-document.getElementById("themeButton")
-  .addEventListener("click", () => {
+$("themeButton").addEventListener("click", () => {
+  document.body.classList.toggle("light-mode");
 
-    document.body.classList.toggle("light-mode");
-
-    localStorage.setItem(
-      "aal_theme",
-      document.body.classList.contains("light-mode")
-        ? "light"
-        : "dark"
-    );
-  });
+  localStorage.setItem(
+    "aal_theme",
+    document.body.classList.contains("light-mode")
+      ? "light"
+      : "dark"
+  );
+});
 
 if (localStorage.getItem("aal_theme") === "light") {
   document.body.classList.add("light-mode");
 }
 
-/* ACCOUNT BUTTONS */
+/* LOGIN */
 
-document.getElementById("loginButton")
-  .addEventListener("click", () => {
+$("loginButton").addEventListener("click", () => {
+  modalTitle.textContent = "Login AALDIOS";
+  modalDescription.textContent = "Masuk ke akun AALDIOS.";
 
-    modalTitle.textContent = "Login AALDIOS";
-    modalDescription.textContent = "Masuk ke akun AALDIOS.";
+  modalContent.innerHTML = `
+    <div class="tool-form">
+      <label>Email</label>
+      <input type="email" placeholder="nama@email.com">
+      <label>Password</label>
+      <input type="password" placeholder="Password">
+      <p class="form-note">
+        Sistem login membutuhkan backend autentikasi.
+      </p>
+    </div>
+  `;
 
-    modalContent.innerHTML = `
-      <div class="tool-form">
-        <label>Email</label>
-        <input type="email" placeholder="nama@email.com">
+  backdrop.classList.add("show");
+});
 
-        <label>Password</label>
-        <input type="password" placeholder="Masukkan password">
+/* REGISTER */
 
-        <button class="orange-button full-button"
-          onclick="alert('Login membutuhkan sistem autentikasi backend.')">
-          Login
-        </button>
-      </div>
-    `;
+$("registerButton").addEventListener("click", () => {
+  modalTitle.textContent = "Daftar AALDIOS";
+  modalDescription.textContent = "Buat akun baru.";
 
-    backdrop.classList.add("show");
-  });
+  modalContent.innerHTML = `
+    <div class="tool-form">
+      <label>Nama</label>
+      <input type="text" placeholder="Nama kamu">
+      <label>Email</label>
+      <input type="email" placeholder="nama@email.com">
+      <label>Password</label>
+      <input type="password" placeholder="Buat password">
+      <p class="form-note">
+        Pendaftaran membutuhkan backend autentikasi.
+      </p>
+    </div>
+  `;
 
-document.getElementById("registerButton")
-  .addEventListener("click", () => {
+  backdrop.classList.add("show");
+});
 
-    modalTitle.textContent = "Daftar AALDIOS";
-    modalDescription.textContent = "Buat akun baru.";
+/* PRO */
 
-    modalContent.innerHTML = `
-      <div class="tool-form">
-        <label>Nama</label>
-        <input type="text" placeholder="Nama kamu">
+$("proButton").addEventListener("click", () => {
+  modalTitle.textContent = "AALDIOS PRO";
+  modalDescription.textContent =
+    "Nikmati pengalaman media toolkit lebih lengkap.";
 
-        <label>Email</label>
-        <input type="email" placeholder="nama@email.com">
+  modalContent.innerHTML = `
+    <p>Fitur Pro akan tersedia setelah sistem pembayaran dibuat.</p>
+  `;
 
-        <label>Password</label>
-        <input type="password" placeholder="Buat password">
-
-        <button class="orange-button full-button"
-          onclick="alert('Pendaftaran membutuhkan sistem autentikasi backend.')">
-          Daftar Sekarang
-        </button>
-      </div>
-    `;
-
-    backdrop.classList.add("show");
-  });
-
-document.getElementById("proButton")
-  .addEventListener("click", () => {
-
-    modalTitle.textContent = "AALDIOS PRO";
-    modalDescription.textContent =
-      "Nikmati pengalaman media toolkit lebih lengkap.";
-
-    modalContent.innerHTML = `
-      <p>Fitur Pro akan tersedia setelah sistem pembayaran dibuat.</p>
-    `;
-
-    backdrop.classList.add("show");
-  });
+  backdrop.classList.add("show");
+});
 
 /* INITIALIZE */
 
 renderTools();
 renderHistory();
 
-console.log("AALDIOS Media Toolkit loaded successfully.");
-
+console.log("AALDIOS HYBRID ENGINE loaded successfully.");
